@@ -1,7 +1,11 @@
+
 public class Main {
 
     public static void main(String[] args) {
-        IO.println("hi");
+        System.out.println("hi");
+        StorageManager s = new StorageManager();
+        s.log("hello");
+        System.out.println("finished");
     }
     
 }
