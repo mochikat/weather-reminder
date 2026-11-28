@@ -1,14 +1,10 @@
-import java.io.IOException;
-import java.net.URI;
-
-
 public class Main {
 
     public static void main(String[] args) {
         System.out.println("start");
         StorageManager s = new StorageManager();
-        s.log("hello");
-
+        WeatherGetter w = new WeatherGetter();
+        s.log(w.getMessage());
         System.out.println("finished");
     }
     
