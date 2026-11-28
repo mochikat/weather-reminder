@@ -3,10 +3,16 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.File;
 import java.nio.file.Path;
+
 import java.util.Properties;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import java.net.http.HttpClient;
+import java.net.http.HttpResponse;
+import java.net.http.HttpResponse.BodyHandlers;
+import java.net.http.HttpRequest;
+import java.net.URI;
 
 // variables
 // city name
@@ -42,6 +48,11 @@ public class StorageManager {
             e.printStackTrace();
         }
 
+    }
+
+    public void reminder() {
+
+        
     }
 }
 
