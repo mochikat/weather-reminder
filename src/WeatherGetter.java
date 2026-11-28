@@ -4,6 +4,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.time.Duration;
 
 public class WeatherGetter {
     
@@ -14,9 +15,10 @@ public class WeatherGetter {
     public String getMessage() {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://wttr.in?format=%25f%7C%25p"))
+            .uri(URI.create("https://wttr.in?format=%25C%7C%25f%7C%25p"))
+            .timeout(Duration.ofMinutes(1))
             .build();
-        System.out.println("started");
+        
         String msg = "";
         try {
             HttpResponse<String> response = 
@@ -25,15 +27,21 @@ public class WeatherGetter {
             if (response.statusCode() == 200) {
 
                 String data = response.body();
-                int temp = Integer.parseInt(data.substring(1, 3));
-                double rain = Double.parseDouble(data.substring(7, 11));
+
+                int start = data.indexOf("|");
+
+                String condition = data.substring(0, start);
+                int temp = Integer.parseInt(data.substring(start + 2, start + 4));
+                double rain = Double.parseDouble(data.substring(start + 7, start + 11));
+
+                msg += condition + " today.";
 
                 if (temp <= 60) {
-                    msg += "Bring a jacket! ";
+                    msg += " Bring a jacket! ";
                 }
 
                 if (rain >= 5.00) {
-                    msg += "Bring an umbrella! "; 
+                    msg += " Bring an umbrella! "; 
                 }
 
             } else {
