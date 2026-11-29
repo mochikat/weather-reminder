@@ -30,18 +30,18 @@ public class WeatherGetter {
 
                 int start = data.indexOf("|");
 
-                String condition = data.substring(0, start);
+                String condition = data.substring(0, start).toLowerCase();
                 int temp = Integer.parseInt(data.substring(start + 2, start + 4));
                 double rain = Double.parseDouble(data.substring(start + 7, start + 11));
 
-                msg += condition + " today.";
+                msg += "Currently " + condition + ".";
 
                 if (temp <= 60) {
-                    msg += " Bring a jacket! ";
+                    msg += " Bring a jacket!";
                 }
 
-                if (rain >= 5.00) {
-                    msg += " Bring an umbrella! "; 
+                if (rain >= 5.00 || condition.contains("rain")) {
+                    msg += " Bring an umbrella!"; 
                 }
 
             } else {
@@ -54,6 +54,10 @@ public class WeatherGetter {
             e.printStackTrace();
         }
         return msg.trim();
+    }
+
+    public void pushNotification() {
+
     }
 }
 
