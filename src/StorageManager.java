@@ -38,8 +38,6 @@ public class StorageManager {
 
         // creates the log file
         File logFile = new File(projectFolder + "/weather.log");
-
-        // try catch because FileWriter throws exception
         try (PrintWriter pw = new PrintWriter(new FileWriter(logFile, true))) {
             LocalDateTime now = LocalDateTime.now();
             pw.println(message + " at " + now.toString());
@@ -50,12 +48,7 @@ public class StorageManager {
 
     }
 
-    public void reminder() {
-
-        
-    }
 }
-
 
 // schedule
 // automaticlly create config folder

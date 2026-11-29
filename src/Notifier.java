@@ -12,16 +12,18 @@ import java.time.Duration;
 public class Notifier {
 
     private String notification;
+    private String topic;
 
-    public Notifier(String notification) {
+    public Notifier(String notification, String topic) {
         this.notification = notification;
+        this.topic = topic;
     }
 
     public boolean pushNotification() {
         
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://ntfy.sh/weather-t36gMX5"))
+            .uri(URI.create("https://ntfy.sh/" + topic))
             .POST(HttpRequest.BodyPublishers.ofString(notification))
             .timeout(Duration.ofMinutes(1))
             .build();

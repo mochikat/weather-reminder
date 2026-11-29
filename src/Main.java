@@ -1,11 +1,17 @@
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("start");
         StorageManager s = new StorageManager();
         WeatherGetter w = new WeatherGetter();
-        s.log(w.getMessage());
+        Config c = new Config();
+
+        System.out.println("start");
+        System.out.println(c.getTopic());
+        Notifier n = new Notifier(w.getMessage(), c.getTopic());
+
+        System.out.println(n.pushNotification());
         System.out.println("finished");
+
     }
     
 }

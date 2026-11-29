@@ -19,20 +19,23 @@ public class WeatherGetter {
             .timeout(Duration.ofMinutes(1))
             .build();
         
+        // empty string to store the reminder statement in
         String msg = "";
         try {
             HttpResponse<String> response = 
             client.send(request, BodyHandlers.ofString());
             
+            // get data only if the request succeeded to avoid errors
             if (response.statusCode() == 200) {
 
                 String data = response.body();
 
+                // parsing the data, which gets the CURRENT weather condition
+                // data format: Light rain|+38°F|0.00 in
                 int start = data.indexOf("|");
-
                 String condition = data.substring(0, start).toLowerCase();
                 int temp = Integer.parseInt(data.substring(start + 2, start + 4));
-                double rain = Double.parseDouble(data.substring(start + 7, start + 11));
+                double rainAmount = Double.parseDouble(data.substring(start + 7, start + 11));
 
                 msg += "Currently " + condition + ".";
 
@@ -40,7 +43,10 @@ public class WeatherGetter {
                     msg += " Bring a jacket!";
                 }
 
-                if (rain >= 5.00 || condition.contains("rain")) {
+                // if rain more than 0.1 in or the string condition contains the word "rain" or "drizzle". 
+                // if condition contains the keywords then obviously bring an umbrella
+                // rain in mm suggests whether or not it has rained and is for sake of accuracy
+                if (rainAmount >= 0.10 || condition.contains("rain") || condition.contains("drizzle")) {
                     msg += " Bring an umbrella!"; 
                 }
 
@@ -54,10 +60,6 @@ public class WeatherGetter {
             e.printStackTrace();
         }
         return msg.trim();
-    }
-
-    public void pushNotification() {
-
     }
 }
 
