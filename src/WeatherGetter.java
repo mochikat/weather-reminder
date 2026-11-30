@@ -37,7 +37,7 @@ public class WeatherGetter {
                 int temp = Integer.parseInt(data.substring(start + 2, start + 4));
                 double rainAmount = Double.parseDouble(data.substring(start + 7, start + 11));
 
-                msg += "Currently " + condition + ".";
+                msg += condition + ".";
 
                 if (temp <= 60) {
                     msg += " Bring a jacket!";

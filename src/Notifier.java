@@ -19,7 +19,7 @@ public class Notifier {
         this.topic = topic;
     }
 
-    public boolean pushNotification() {
+    public int pushNotification() {
         
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
@@ -32,11 +32,13 @@ public class Notifier {
             client.send(request, BodyHandlers.ofString());
 
             if (response.statusCode() == 200) {
-                return true;
+                return 1;
             } else {
-                System.out.println("failed");
-                System.out.println(response.statusCode());
-                return false;
+                if (response.statusCode() == 429) {
+                    return -1;
+                } else {
+                    return 0;
+                }
             }
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -44,6 +46,6 @@ public class Notifier {
             e.printStackTrace();
         }
 
-        return false;
+        return 0;
     }
 }

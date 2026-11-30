@@ -6,10 +6,18 @@ public class Main {
         Config c = new Config();
 
         System.out.println("start");
-        System.out.println(c.getTopic());
-        Notifier n = new Notifier(w.getMessage(), c.getTopic());
+        if (c.getTopic() == null || c.getTopic().equals("")) {
+            s.log("please provide a topic");
+        } else {
+            String reminder = w.getMessage();
+            Notifier n = new Notifier(reminder, c.getTopic());
+            int num = n.pushNotification();
+            if (num == -1) {
+                s.log("rate limited, try using a hotspot");
+            }
 
-        System.out.println(n.pushNotification());
+            s.log(reminder);
+        }
         System.out.println("finished");
 
     }

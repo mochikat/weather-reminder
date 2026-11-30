@@ -19,7 +19,6 @@ public class Config {
         File configFile = new File(projectFolder + "/config.properties");
         if (!configFile.exists()) {
             try (PrintWriter pw = new PrintWriter(new FileWriter(configFile))) {
-            
                 pw.println("topic=YOUR_TOPIC");
             } catch (IOException e) {
                 e.printStackTrace();
@@ -39,7 +38,7 @@ public class Config {
         String topic = prop.getProperty("topic");
 
         if (topic == null || topic.equals("YOUR_TOPIC")) {
-            return "please provide a topic";
+            return null;
         } else {
             return topic.trim();
         }
