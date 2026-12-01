@@ -7,9 +7,9 @@
 * Download the ntfy app on your mobile device
 * Run the program at least once to make sure all files exist
 * .weather-reminder is a hidden folder created in your home directory that includes:
-*   weather.log: stores messages with a timestamp
-*   config.propterties: you edit this with your custom topic used to send notifications.
-*   a good topic is hard to guess, like a password. Example: weather-k8eVB1
+  * weather.log: stores messages with a timestamp
+  * config.propterties: you edit this with your custom topic used to send notifications.
+  * a good topic is hard to guess, like a password. Example: weather-k8eVB1
 * to print contents of the log: cat ~/.weather-reminder/weather.log
 * edit config.properties using vim or nano.
 * crontab -e to create a new cron job
