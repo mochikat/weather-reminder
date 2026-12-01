@@ -13,7 +13,7 @@
 * to print contents of the log: cat ~/.weather-reminder/weather.log
 * edit config.properties using vim or nano.
 * crontab -e to create a new cron job
-* Example: 0 9 * * * /home/<user>/<your-folder>/weather-reminder/run.sh runs the program once a day at 9 AM
+* Example: 0 9 * * * /home/user/your-folder/weather-reminder/run.sh runs the program once a day at 9 AM
 * to run the program manually: java -cp /absolute/path/target/classes Main
 ### Limitations
 * Windows users: no bash or cron. You will have to create a task yourself using Task Scheduler.
