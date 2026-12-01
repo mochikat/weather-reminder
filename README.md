@@ -7,7 +7,7 @@
 3. make sure you are in src and run: mkdir -p target/classes, then java -d target/classes src/*.java to compile the program
 4. Download the ntfy app on your mobile device. Create a topic and subscribe to it
 5. Run the program at least once to make sure all files exist
-6. to run the program manually: java -cp /absolute/path/target/classes Main
+   * to run the program manually: java -cp /absolute/path/target/classes Main
 7. in config.properties, replace YOUR_TOPIC with your own topic (see below)
 8. set up a cron job: crontab -e to create a new cron job
 9. Example: 0 9 * * * /home/user/your-folder/weather-reminder/run.sh runs the program once a day at 9 AM
