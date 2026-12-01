@@ -16,6 +16,7 @@ public class WeatherGetter {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://wttr.in?format=%25C%7C%25f%7C%25p"))
+            // timeout so no delay
             .timeout(Duration.ofMinutes(1))
             .build();
         

@@ -1,12 +1,9 @@
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
-import java.util.Properties;
 import java.time.Duration;
 
 public class Notifier {
@@ -24,7 +21,9 @@ public class Notifier {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://ntfy.sh/" + topic))
+            // pushes the notification to the ntfy url
             .POST(HttpRequest.BodyPublishers.ofString(notification))
+            // timeout so no delay
             .timeout(Duration.ofMinutes(1))
             .build();
         try {
